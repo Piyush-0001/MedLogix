@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.medlogix.medlogix.dto.DeliveryRequest;
+import com.medlogix.medlogix.dto.VendorSummary;
 import com.medlogix.medlogix.entity.Delivery;
 import com.medlogix.medlogix.enums.DeliveryStatus;
 import com.medlogix.medlogix.repository.DeliveryRepository;
@@ -72,5 +73,11 @@ public class DeliveryService {
 
 	public List<Delivery> getAllDeliveries() {
 		return deliveryRepository.findAll();
+	}
+	
+	public List<VendorSummary> getVendorSummary() {
+
+	    return deliveryRepository.getVendorSummary(
+	            DeliveryStatus.DELAYED);
 	}
 }
