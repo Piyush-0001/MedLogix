@@ -67,6 +67,8 @@ public class DeliveryService {
 		delivery.setCalculatedAt(LocalDateTime.now());
 
 		entityManager.persist(delivery);
+		
+		entityManager.flush();
 
 		return delivery;
 	}

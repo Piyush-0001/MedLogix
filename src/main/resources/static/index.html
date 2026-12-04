@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedLogix | Operations Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>MedLogix</h1>
+        <p>Client Contract & Delay Penalty Portal</p>
+    </div>
+    <span class="version">Version 1.0</span>
+</header>
+
+<main>
+
+    <h2>Operations Overview</h2>
+    <p class="subtitle">
+        Monitor deliveries, penalties and vendor payouts.
+    </p>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Deliveries</p>
+            <h2 id="totalDeliveries">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Delayed Deliveries</p>
+            <h2 id="delayedDeliveries" class="warning">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Gross Payout</p>
+            <h2 id="grossPayout">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Penalties</p>
+            <h2 id="totalPenalty" class="danger">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Net Vendor Payout</p>
+            <h2 id="netPayout" class="success">₹0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Record New Delivery</h2>
+        <p class="subtitle">
+            A flat 5% penalty applies to deliveries exceeding the SLA deadline.
+        </p>
+
+        <form id="deliveryForm">
+
+            <div class="form-grid">
+
+                <label>Delivery ID
+                    <input name="deliveryId" placeholder="DEL005" required>
+                </label>
+
+                <label>Vendor ID
+                    <input name="vendorId" placeholder="V001" required>
+                </label>
+
+                <label>Vendor Name
+                    <input name="vendorName" placeholder="ABC Medical Supplies" required>
+                </label>
+
+                <label>Contract Reference
+                    <input name="contractReference" placeholder="CON001">
+                </label>
+
+                <label>Hospital Name
+                    <input name="hospitalName" placeholder="City Hospital">
+                </label>
+
+                <label>Original Payout (₹)
+                    <input type="number" name="originalPayout"
+                           min="0" step="0.01" required>
+                </label>
+
+                <label>Promised Delivery Time
+                    <input type="datetime-local" name="promisedAt" required>
+                </label>
+
+                <label>Actual Delivery Time
+                    <input type="datetime-local" name="actualAt" required>
+                </label>
+
+            </div>
+
+            <button type="submit" id="submitButton">
+                Record Delivery & Calculate Penalty
+            </button>
+
+            <div id="message" role="status"></div>
+
+        </form>
+    </section>
+
+    <section class="panel">
+
+        <h2>Vendor Payout Summary</h2>
+        <p class="subtitle">Consolidated vendor-wise financial statement.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vendor ID</th>
+                        <th>Vendor Name</th>
+                        <th>Deliveries</th>
+                        <th>Delayed</th>
+                        <th>Gross Payout</th>
+                        <th>Penalty</th>
+                        <th>Net Payout</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vendorTable"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Delivery History & Audit Trail</h2>
+        <p class="subtitle">
+            Recorded deliveries with their original and calculated values.
+        </p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Delivery ID</th>
+                        <th>Vendor</th>
+                        <th>Contract</th>
+                        <th>Hospital</th>
+                        <th>Promised Time</th>
+                        <th>Actual Time</th>
+                        <th>Status</th>
+                        <th>Original Payout</th>
+                        <th>Penalty</th>
+                        <th>Net Payout</th>
+                        <th>Calculated At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="deliveryTable"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    MedLogix | MindMatrix Industry Simulation Project
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
